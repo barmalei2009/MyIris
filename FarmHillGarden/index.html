@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FarmHillGarden: Irises and More. Explore our garden, iris collection, cacti and succulents.">
+  <title>FarmHillGarden | Irises and More</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: #243d2d;
+      background: #fcfaf4;
+      font: 17px/1.6 system-ui, -apple-system, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 15px max(24px, 5vw);
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: bold;
+      color: #244b35;
+      text-decoration: none;
+      line-height: 1.1;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 13px;
+      font-style: italic;
+      font-weight: normal;
+      color: #765077;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      color: #31513b;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+    }
+
+    .hero img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: 40% 0 0;
+      background: linear-gradient(transparent, rgba(10, 35, 17, 0.75));
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      color: white;
+      padding: 36px max(24px, 7vw);
+      max-width: 760px;
+      text-shadow: 0 2px 10px #223;
+    }
+
+    .hero h1 {
+      font: clamp(32px, 5vw, 60px)/1.1 Georgia, serif;
+      margin: 0;
+    }
+
+    .hero p {
+      font-size: 24px;
+      margin: 10px 0 24px;
+    }
+
+    .cta {
+      display: inline-block;
+      background: #f5e4a2;
+      color: #203b2a;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 24px;
+      font-weight: 700;
+      text-shadow: none;
+    }
+
+    .intro,
+    .simple {
+      text-align: center;
+      max-width: 850px;
+      margin: auto;
+      padding: 65px 24px;
+    }
+
+    .intro h2,
+    .simple h2,
+    .tiles h2 {
+      font-family: Georgia, serif;
+      font-size: 32px;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .tiles article {
+      background: #f1f1e5;
+      padding: 42px;
+      border-radius: 18px;
+    }
+
+    .symbol {
+      font-size: 50px;
+      color: #735b9e;
+    }
+
+    .muted {
+      color: #6e786c;
+      font-style: italic;
+    }
+
+    .simple {
+      border-top: 1px solid #e2e4d9;
+    }
+
+    footer {
+      text-align: center;
+      background: #244b35;
+      color: white;
+      padding: 25px;
+    }
+
+    @media (max-width: 680px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: 420px;
+      }
+
+      .tiles {
+        grid-template-columns: 1fr;
+      }
+
+      .tiles article {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home">
+      FarmHillGarden
+      <small>Irises and More</small>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#irises">Irises</a>
+      <a href="#cacti">Cacti & Succulents</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <img src="hero.png" alt="FarmHillGarden sign surrounded by irises, cacti, and garden flowers">
+      <div class="hero-copy">
+        <h1>Welcome to FarmHillGarden</h1>
+        <p>Irises and More</p>
+        <a class="cta" href="#irises">Explore the garden</a>
+      </div>
+    </section>
+
+    <section class="intro">
+      <h2>A garden of color and discovery</h2>
+      <p>Explore beautiful irises, fascinating cacti, succulents, and the plants that make every season special.</p>
+    </section>
+
+    <section class="tiles" aria-label="Garden collections">
+      <article id="irises">
+        <span class="symbol">✿</span>
+        <h2>Our Irises</h2>
+        <p>A growing collection of iris varieties, blooms, and garden photography.</p>
+        <p class="muted">Cultivar gallery coming soon.</p>
+      </article>
+      <article id="cacti">
+        <span class="symbol">✳</span>
+        <h2>Cacti & Succulents</h2>
+        <p>Discover sculptural plants, unusual forms, and beautiful blooms.</p>
+        <p class="muted">Plant gallery coming soon.</p>
+      </article>
+    </section>
+
+    <section id="about" class="simple">
+      <h2>About FarmHillGarden</h2>
+      <p>Welcome to our garden journal. Here we'll share the plants we grow, seasonal highlights, and photographs from the garden.</p>
+    </section>
+
+    <section id="contact" class="simple">
+      <h2>Contact</h2>
+      <p>Interested in our garden or plant collection? Contact details will be added here.</p>
+    </section>
+  </main>
+
+  <footer>
+    © FarmHillGarden · Irises and More
+  </footer>
+</body>
+</html>
