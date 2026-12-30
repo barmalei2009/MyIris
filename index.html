@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyIrises Catalog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .search-filters {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .filter-group select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .results-info {
+            color: #666;
+            font-size: 0.95rem;
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .iris-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .iris-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .iris-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .iris-photo {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .iris-photo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .iris-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .iris-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .iris-info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .iris-info strong {
+            color: #333;
+            min-width: 80px;
+        }
+
+        .iris-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .iris-pattern-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .iris-pattern-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .iris-link {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .iris-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .iris-link a:hover {
+            color: #764ba2;
+            gap: 10px;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .no-results h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .search-filters {
+                padding: 20px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .iris-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .results-info {
+                text-align: left;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: white;
+            color: #d32f2f;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #d32f2f;
+        }
+
+        .clear-filters {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .clear-filters:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌸 MyIrises Catalog</h1>
+            <p>Explore and discover beautiful iris cultivars</p>
+        </header>
+
+        <div class="search-filters">
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by cultivar name, hybridizer, or type..."
+                >
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="typeFilter">Iris Type</label>
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="yearFilter">Introduction Year</label>
+                    <select id="yearFilter">
+                        <option value="">All Years</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="colorPatternFilter">Color Pattern</label>
+                    <select id="colorPatternFilter">
+                        <option value="">All Patterns</option>
+                        <option value="Broken-Color">Broken-Color</option>
+                        <option value="Space Age">Space Age</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="hybridzerFilter">Hybridizer</label>
+                    <select id="hybridzerFilter">
+                        <option value="">All Hybridizers</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-info">
+                <span id="resultCount">0</span> irises found
+                <button class="clear-filters" id="clearFilters" style="display: none;">Clear Filters</button>
+            </div>
+        </div>
+
+        <div id="errorContainer"></div>
+
+        <div id="resultsContainer" class="iris-grid">
+            <div class="loading">Loading iris catalog...</div>
+        </div>
+    </div>
+
+    <script>
+        let allIrises = [];
+        let filteredIrises = [];
+
+        async function loadData() {
+            try {
+                const response = await fetch('iris_data.json');
+                if (!response.ok) throw new Error('Failed to load iris data');
+                allIrises = await response.json();
+                console.log(`Loaded ${allIrises.length} iris entries`);
+
+                populateFilters();
+                displayResults();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showError('Failed to load iris catalog. Please refresh the page.');
+            }
+        }
+
+        function populateFilters() {
+            const types = new Set();
+            const years = new Set();
+            const hybridizers = new Set();
+
+            allIrises.forEach(iris => {
+                if (iris.Type) types.add(iris.Type);
+                if (iris['Year of Introduction']) years.add(String(iris['Year of Introduction']));
+                if (iris.Hybridizer) hybridizers.add(iris.Hybridizer);
+            });
+
+            // Sort and populate Type filter
+            Array.from(types).sort().forEach(type => {
+                const option = document.createElement('option');
+                option.value = type;
+                option.textContent = type;
+                document.getElementById('typeFilter').appendChild(option);
+            });
+
+            // Sort and populate Year filter (descending)
+            Array.from(years).sort((a, b) => b - a).forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                document.getElementById('yearFilter').appendChild(option);
+            });
+
+            // Sort and populate Hybridizer filter
+            Array.from(hybridizers).sort().forEach(hyb => {
+                const option = document.createElement('option');
+                option.value = hyb;
+                option.textContent = hyb;
+                document.getElementById('hybridzerFilter').appendChild(option);
+            });
+        }
+
+        function filterIrises() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const typeFilter = document.getElementById('typeFilter').value;
+            const yearFilter = document.getElementById('yearFilter').value;
+            const colorPatternFilter = document.getElementById('colorPatternFilter').value;
+            const hybridzerFilter = document.getElementById('hybridzerFilter').value;
+
+            filteredIrises = allIrises.filter(iris => {
+                const matchSearch = !searchTerm ||
+                    iris.Name.toLowerCase().includes(searchTerm) ||
+                    (iris.Hybridizer || '').toLowerCase().includes(searchTerm) ||
+                    (iris.Type || '').toLowerCase().includes(searchTerm);
+
+                const matchType = !typeFilter || iris.Type === typeFilter;
+                const matchYear = !yearFilter || String(iris['Year of Introduction']) === yearFilter;
+                const matchColorPattern = !colorPatternFilter ||
+                    (iris['Color Patterns'] || []).includes(colorPatternFilter);
+                const matchHybridzer = !hybridzerFilter || iris.Hybridizer === hybridzerFilter;
+
+                return matchSearch && matchType && matchYear && matchColorPattern && matchHybridzer;
+            });
+
+            displayResults();
+            updateClearButton();
+        }
+
+        function displayResults() {
+            const container = document.getElementById('resultsContainer');
+            const resultCount = document.getElementById('resultCount');
+            const errorContainer = document.getElementById('errorContainer');
+
+            resultCount.textContent = filteredIrises.length;
+            errorContainer.innerHTML = '';
+
+            if (filteredIrises.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results" style="grid-column: 1 / -1;">
+                        <h2>No irises found</h2>
+                        <p>Try adjusting your search or filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredIrises.map(iris => createIrisCard(iris)).join('');
+        }
+
+        function createIrisCard(iris) {
+            const photoEmoji = getPhotoEmoji(iris.Type);
+            const aisUrl = iris['AIS URL'] || '#';
+            const colorPatterns = iris['Color Patterns'] || [];
+
+            return `
+                <div class="iris-card">
+                    <div class="iris-photo">${photoEmoji}</div>
+                    <div class="iris-content">
+                        <h2 class="iris-name">${escapeHtml(iris.Name)}</h2>
+
+                        ${iris.Hybridizer ? `
+                            <div class="iris-info">
+                                <strong>Hybridizer:</strong>
+                                <span>${escapeHtml(iris.Hybridizer)}</span>
+                            </div>
+                        ` : ''}
+
+                        ${iris.Type ? `
+                            <div class="iris-info">
+                                <strong>Type:</strong>
+                                <span>${escapeHtml(iris.Type)}</span>
+                            </div>
+                        ` : ''}
+
+                        ${iris['Year of Introduction'] ? `
+                            <div class="iris-info">
+                                <strong>Introduced:</strong>
+                                <span>${iris['Year of Introduction']}</span>
+                            </div>
+                        ` : ''}
+
+                        ${iris['Novelty Year'] ? `
+                            <div class="iris-info">
+                                <strong>Novelty:</strong>
+                                <span>${iris['Novelty Year']}</span>
+                            </div>
+                        ` : ''}
+
+                        ${colorPatterns.length > 0 ? `
+                            <div class="iris-info">
+                                <strong>Pattern:</strong>
+                                <span>${colorPatterns.join(', ')}</span>
+                            </div>
+                        ` : ''}
+
+                        ${iris.Type ? `
+                            <div class="iris-type-badge">${escapeHtml(iris.Type)}</div>
+                        ` : ''}
+
+                        ${colorPatterns.length > 0 ? `
+                            <div class="iris-pattern-badges">
+                                ${colorPatterns.map(pattern => `<span class="iris-pattern-badge">${pattern}</span>`).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div class="iris-link">
+                            <a href="${aisUrl}" target="_blank" rel="noopener noreferrer">
+                                View on AIS Wiki →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getPhotoEmoji(type) {
+            const typeStr = (type || '').toUpperCase();
+            if (typeStr.includes('TB')) return '🌸';
+            if (typeStr.includes('IB')) return '🌼';
+            if (typeStr.includes('SDB')) return '🌷';
+            if (typeStr.includes('MTB')) return '🌺';
+            if (typeStr.includes('AB')) return '💜';
+            if (typeStr.includes('BB')) return '💛';
+            if (typeStr.includes('LA')) return '🏵️';
+            if (typeStr.includes('JI')) return '🌻';
+            return '🌸';
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return String(text).replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function showError(message) {
+            const container = document.getElementById('errorContainer');
+            container.innerHTML = `<div class="error">${escapeHtml(message)}</div>`;
+            document.getElementById('resultsContainer').innerHTML = '';
+        }
+
+        function updateClearButton() {
+            const clearBtn = document.getElementById('clearFilters');
+            const hasFilters =
+                document.getElementById('searchInput').value !== '' ||
+                document.getElementById('typeFilter').value !== '' ||
+                document.getElementById('yearFilter').value !== '' ||
+                document.getElementById('colorPatternFilter').value !== '' ||
+                document.getElementById('hybridzerFilter').value !== '';
+
+            clearBtn.style.display = hasFilters ? 'inline-block' : 'none';
+        }
+
+        function clearAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('yearFilter').value = '';
+            document.getElementById('colorPatternFilter').value = '';
+            document.getElementById('hybridzerFilter').value = '';
+            filterIrises();
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', filterIrises);
+        document.getElementById('typeFilter').addEventListener('change', filterIrises);
+        document.getElementById('yearFilter').addEventListener('change', filterIrises);
+        document.getElementById('colorPatternFilter').addEventListener('change', filterIrises);
+        document.getElementById('hybridzerFilter').addEventListener('change', filterIrises);
+        document.getElementById('clearFilters').addEventListener('click', clearAllFilters);
+
+        // Load data on page load
+        window.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>
