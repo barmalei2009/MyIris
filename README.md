@@ -1,146 +1,304 @@
-# 🌸 MyIrises Catalog
+# 🌸 FarmHillGarden — Multi-Page Iris Catalog & Shop
 
-A beautiful, mobile-friendly iris cultivar catalog with search and filtering capabilities.
-
-## Features
-
-✨ **Search & Discovery**
-- Full-text search across cultivar names, hybridizers, and iris types
-- Real-time filtering as you type
-- Smart results showing matching entries instantly
-
-🎨 **Filtering Options**
-- Filter by **Iris Type** (TB, IB, SDB, MTB, etc.)
-- Filter by **Introduction Year** (chronological order)
-- Filter by **Color Pattern** (Broken-Color, Space Age)
-- Filter by **Hybridizer** (discover varieties by breeder)
-- Combine multiple filters for precise discovery
-
-📱 **Mobile-Friendly Design**
-- Fully responsive layout that adapts to all screen sizes
-- Touch-friendly interface optimized for phones and tablets
-- Fast loading and smooth interactions
-
-🌐 **Rich Information Display**
-- Cultivar name and introduction year
-- Hybridizer information
-- Iris type with height specifications
-- Color patterns (Broken-Color, Space Age, etc.)
-- Links to full AIS Wiki pages for detailed information
-- Visual emoji indicators for different iris types
-
-## Iris Types & Symbols
-
-| Symbol | Type | Description |
-|--------|------|-------------|
-| 🌸 | TB | Tall Bearded (over 28") |
-| 🌼 | IB | Intermediate Bearded (16-28") |
-| 🌷 | SDB | Standard Dwarf Bearded (8-16") |
-| 🌺 | MTB | Miniature Tall Bearded (16-28", miniature flowers) |
-| 💜 | AB | Aril or Arilbred |
-| 💛 | BB | Border Bearded (16-28") |
-| 🏵️ | LA | Louisiana Iris |
-| 🌻 | JI | Japanese Iris |
-
-## Color Patterns
-
-**Broken-Color** (Bi-Color, Bitone, Blotch, Spot, Stripe, Stitch)
-- Irises with contrasting colors on falls and standards
-- Spots, stripes, stitching, or other markings
-- Examples: Corona Broken, Things Get Broken
-
-**Space Age**
-- Modern, vibrant color patterns
-- Orchid-like or electric color combinations
-- Examples: Cosmic Rush, Space Hunter, Psychedelic Cowgirl
-
-## How to Use
-
-### 1. **Quick Search**
-Type a cultivar name, hybridizer name, or iris type in the search box. Results update instantly as you type.
-
-**Examples:**
-- Search "Stout" to find all irises hybridized by Hugh Stout Jr
-- Search "2024" to find recently introduced cultivars
-- Search "TB" to find tall bearded irises
-
-### 2. **Filter by Type**
-Click the "Iris Type" dropdown to view irises of a specific type. All TB irises, all dwarf beardeds, etc.
-
-### 3. **Filter by Color Pattern**
-Use the "Color Pattern" dropdown to find:
-- **Broken-Color**: Irises with spots, stripes, or multi-toned patterns
-- **Space Age**: Modern, vibrant color combinations
-
-### 4. **Filter by Year**
-Use the "Introduction Year" dropdown to browse irises from specific years or eras.
-
-### 5. **Filter by Hybridizer**
-Select a hybridizer's name to see all their iris creations.
-
-### 6. **Combine Filters**
-Use search + multiple dropdown filters together for advanced discovery. For example:
-- Search "red" + filter by Type "TB" + filter by Year "2023" = find red tall bearded irises from 2023
-- Filter by Color Pattern "Space Age" + filter by Type "TB" = find all Space Age tall beardeds
-
-### 7. **Clear Filters**
-The "Clear Filters" button (shown when any filter is active) resets all selections at once.
-
-## Viewing Details
-
-Each iris card shows:
-- **Name**: The cultivar's registered name
-- **Hybridizer**: The breeder who created this variety
-- **Type**: Classification (e.g., TB, IB, SDB) with height
-- **Introduced**: Year the cultivar was first registered
-- **Novelty**: Year it appeared in the AIS Novelty List
-- **Pattern**: Color pattern classification (if applicable)
-- **View on AIS Wiki**: Link to the full entry with photos and detailed information
-
-## Technical Details
-
-### Data Source
-Data is sourced from the [AIS Iris Wiki](https://wiki.irises.org), the authoritative registry for iris cultivars maintained by the American Iris Society.
-
-### File Structure
-- `index.html` - Main catalog application
-- `iris_data.json` - Iris cultivar data (224 varieties with color patterns)
-- `novelty.py` - Python script to scrape and update iris data from AIS Wiki
-
-### Browser Compatibility
-Works on all modern browsers:
-- ✅ Chrome/Chromium
-- ✅ Firefox
-- ✅ Safari
-- ✅ Edge
-- ✅ Mobile browsers (iOS Safari, Chrome Mobile, etc.)
-
-## Tips & Tricks
-
-📌 **Filter Synergy**: The more specific you are with filters, the more precise your results.
-
-🔄 **Clear & Restart**: The "Clear Filters" button is easy to spot when active - use it to start a fresh search.
-
-🌐 **Deep Dives**: Click "View on AIS Wiki" on any iris card to see full photos, pedigree information, and detailed descriptions.
-
-🏆 **Novelty Discovery**: The "Novelty" field shows when an iris was first featured in the AIS Novelty List - great for finding the newest introductions.
-
-🎨 **Pattern Discovery**: Use the Color Pattern filter to explore specific breeding trends and aesthetic preferences.
-
-## Updating the Catalog
-
-To refresh iris data from the AIS Wiki:
-
-```bash
-python3 novelty.py
-# This regenerates iris_data.json with the latest cultivars
-```
-
-## About the Iris Society
-
-This catalog is based on data from the [American Iris Society](https://www.irises.org), the world's premier organization dedicated to irises. The AIS Wiki is an invaluable resource maintained by iris enthusiasts and contains comprehensive information about thousands of iris cultivars.
+A beautiful, fully responsive iris garden website with integrated shop catalog built for GitHub Pages.  
+Pure HTML + CSS + vanilla JavaScript. Zero dependencies. No build step required.
 
 ---
 
-**Happy exploring! 🌸**
+## 📁 File Structure
 
+```
+MyIris/
+├── index.html                 ← Home page (hero, stats, shop preview)
+├── logo.png                   ← Site logo/favicon
+├── hero.png                   ← Hero background image
+├── products.json              ← Iris inventory data
+├── pages/
+│   ├── about-us.html         ← About the garden
+│   ├── events.html           ← Events and shows
+│   ├── gallery.html          ← Gallery and photography
+│   ├── about-iris.html       ← Iris flower information
+│   ├── resources.html        ← Links and resources
+│   └── shop.html             ← Full shop with search/filters
+└── README.md                  ← This file
+```
+
+---
+
+## 🚀 Quick Start (GitHub Pages)
+
+1. **Repository**: This site is deployed to GitHub Pages from `barmalei2009/MyIris`
+2. **Domain**: Live at `https://farmhillgarden.org` (custom domain configured)
+3. **Deployment**: Automatic on every commit to main branch
+4. **Files**: All HTML, CSS, and data are in the repository root or `/pages` directory
+
+---
+
+## ✨ Site Features
+
+### Pages
+- **Home** (`index.html`) — Hero section, garden stats, shop preview
+- **About Us** (`pages/about-us.html`) — Garden story and values
+- **Events** (`pages/events.html`) — Shows, tours, gatherings
+- **Gallery** (`pages/gallery.html`) — Photography and displays
+- **About Iris** (`pages/about-iris.html`) — Iris flower info
+- **Resources** (`pages/resources.html`) — Links and guides
+- **Shop** (`pages/shop.html`) — Full iris inventory with filters
+
+### Shop Features
+- 📊 **Full Inventory**: 200+ iris varieties with pricing
+- 🔍 **Search**: By name, type, hybridizer, color
+- 🎯 **Filters**: Type (TB, IB, SDB) and color family
+- 💳 **Stock Display**: Real-time inventory status
+- 📱 **Responsive**: Mobile-friendly on all devices
+- ⚡ **Fast**: No backend required, pure static files
+
+### Design
+- 🎨 **Professional Typography**: Playfair Display, Cormorant Garamond, Jost fonts
+- 🌳 **Garden Color Scheme**: Deep green, gold accents
+- ✨ **Responsive**: Adapts to all screen sizes
+- 🎯 **Consistent Branding**: Logo and styling across all pages
+
+---
+
+## ✏️ Customizing FarmHillGarden
+
+### 1. Update Shop Information
+
+Edit `products.json` to manage iris inventory. Each product supports:
+
+```json
+{
+  "id": 1,
+  "name": "Iris Variety Name",
+  "type": "Tall Bearded",
+  "color": "Purple",
+  "colorFamily": "purple",
+  "height": "36 in",
+  "bloomTime": "Mid",
+  "year": 2024,
+  "hybridizer": "Hybridizer Name",
+  "price": 12.00,
+  "stock": 10,
+  "description": "Description of the iris...",
+  "awards": ["Award Name"],
+  "fragrance": "Sweet",
+  "image": "images/iris-name.jpg",
+  "featured": true
+}
+```
+
+**Key Fields**:
+- `type`: TB, IB, SDB, MTB, AB, BB, LA, JI, etc.
+- `colorFamily`: purple, blue, white, pink, yellow, red, bicolor
+- `price`: Price per rhizome (USD)
+- `stock`: 0 = sold out, >5 = well stocked
+- `featured`: Shows in home page preview
+
+### 2. Update Text Content
+
+Edit HTML files directly:
+- `index.html` — Hero title, stats labels
+- `pages/about-us.html` — Garden story, values
+- `pages/events.html` — Event listings
+- `pages/about-iris.html` — Iris information
+- `pages/resources.html` — Resource links
+- `pages/shop.html` — Shop intro text
+
+### 3. Update Navigation
+
+All pages have a consistent navigation bar in the `<nav>` section. Links auto-work thanks to relative paths:
+- `index.html` links to `pages/*.html`
+- `pages/*.html` link to `../index.html` and sibling pages
+
+### 4. Update Branding
+
+- **Logo**: Replace `logo.png` (keeps proportions)
+- **Hero Image**: Replace `hero.png` (desktop background)
+- **Colors**: Edit CSS variables in `<style>` sections:
+  ```css
+  --garden-deep: #2d4a2b;
+  --garden-mid: #3d6b39;
+  --gold: #c9a84c;
+  ```
+
+### 5. Update Footer
+
+Edit the `<footer>` text in:
+- `index.html`
+- Each `pages/*.html`
+
+Currently: `© 2026 FarmHillGarden · Irises and More`
+
+---
+
+## 🛒 Shop Customization
+
+### Add New Iris Type Filter
+
+1. Add `"type": "New Type"` in `products.json` for products
+2. Edit `pages/shop.html` to add option to filter dropdown:
+   ```html
+   <option value="New Type">New Type</option>
+   ```
+
+### Add New Color Filter
+
+1. Add `"colorFamily": "new-color"` in `products.json`
+2. Edit `pages/shop.html` to add option:
+   ```html
+   <option value="New Color">New Color</option>
+   ```
+
+### Modify Shop Layout
+
+The shop uses a responsive grid:
+```css
+grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+```
+
+Change `300px` to adjust card width, or modify `gap: 32px` for spacing.
+
+---
+
+## 📸 Images
+
+Currently no product images are stored in the repo. To add:
+1. Create `images/` folder in root
+2. Add iris JPEG/PNG files
+3. Update `"image"` paths in `products.json` to `"images/filename.jpg"`
+
+---
+
+## 🔄 Deployment & Updates
+
+### GitHub Pages
+- **Auto-Deploy**: Changes to `main` branch auto-publish in 1-2 minutes
+- **Custom Domain**: Currently configured to `farmhillgarden.org`
+- **Files Needed**: `index.html`, `pages/*.html`, `products.json`, `logo.png`, `hero.png`
+
+### Quick Deploy
+1. Edit files locally
+2. Commit: `git add -A && git commit -m "Update shop inventory"`
+3. Push: `git push origin main`
+4. Wait 1-2 minutes for GitHub Pages to rebuild
+
+---
+
+## 🎨 Design System
+
+### Typography
+- **Display**: Playfair Display (headings)
+- **Body**: Cormorant Garamond (content)
+- **UI**: Jost (navigation, labels)
+
+### Colors
+```
+Garden Deep:  #2d4a2b (dark green, headers)
+Garden Mid:   #3d6b39 (medium green, accents)
+Garden Light: #5a8e57 (light green)
+Garden Pale:  #d4e8d2 (very light green)
+Gold:         #c9a84c (accents, highlights)
+Cream:        #faf7f2 (background)
+White:        #ffffff (text backgrounds)
+Charcoal:     #2a3a2a (text)
+```
+
+---
+
+## 📱 Mobile & Responsive
+
+All pages are fully responsive using:
+- CSS Grid for layouts
+- `clamp()` for fluid typography
+- Media queries for mobile optimization
+- Touch-friendly navigation
+
+Tested on:
+- ✅ Chrome (desktop & mobile)
+- ✅ Firefox (desktop & mobile)
+- ✅ Safari (desktop & iOS)
+- ✅ Edge (desktop & mobile)
+
+---
+
+## 🔐 Security & Privacy
+
+- **Static Site**: No server, no database, no login
+- **No Tracking**: No analytics by default (can add manually)
+- **Secure**: HTTPS via GitHub Pages
+- **User Data**: No collection or storage
+
+---
+
+## 📊 SEO & Meta
+
+- **Title**: "FarmHillGarden | Irises and More"
+- **Description**: "Explore beautiful irises, cacti, succulents"
+- **Keywords**: iris, garden, catalog, shop
+- **Favicon**: logo.png
+
+---
+
+## 🚀 Advanced Features
+
+### Add Pagination
+Modify `pages/shop.html` to show 12 products per page:
+```javascript
+CONFIG.perPage = 12;  // Show 12 items per page
+```
+
+### Add Analytics
+Insert tracking code in `<head>`:
+```html
+<script async defer src="https://plausible.io/js/script.js" data-domain="farmhillgarden.org"></script>
+```
+
+### Add Email Subscriptions
+Embed a form service like Formspree or Mailchimp in footer
+
+### Add Gallery Images
+Create image thumbnails gallery in `pages/gallery.html` with lightbox
+
+---
+
+## 🐛 Troubleshooting
+
+**Shop not showing products**
+- Check `products.json` exists and is valid JSON
+- Verify file path in HTML matches actual location
+
+**Images not displaying**
+- Check image paths are relative: `logo.png`, `../logo.png`
+- Verify files exist in repository
+
+**Site not updating**
+- Wait 1-2 minutes after push (GitHub Pages rebuild time)
+- Hard refresh browser: `Cmd+Shift+R` (or `Ctrl+Shift+R`)
+- Check commit was successfully pushed: `git log`
+
+**Navigation broken**
+- Verify relative paths: root uses no prefix, `/pages` uses `../`
+- Check filenames match exactly (case-sensitive)
+
+---
+
+## 📚 Resources
+
+- [GitHub Pages Docs](https://pages.github.com/)
+- [MDN Web Docs](https://developer.mozilla.org/)
+- [CSS Variables Guide](https://developer.mozilla.org/en-US/docs/Web/CSS/--*)
+- [AIS Iris Wiki](https://wiki.irises.org/) — Iris information
+
+---
+
+## 📄 License & Attribution
+
+Free to use and modify for personal and commercial purposes.  
+Built for FarmHillGarden · Irises and More
+
+---
+
+**Last Updated**: December 30, 2026  
+**Version**: 2.0 (Multi-page with separate shop)  
+**Status**: ✅ Live at https://farmhillgarden.org
