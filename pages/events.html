@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | FarmHillGarden</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --garden-deep: #2d4a2b;
+      --garden-mid: #3d6b39;
+      --garden-light: #5a8e57;
+      --garden-pale: #d4e8d2;
+      --garden-blush: #f5faf4;
+      --gold: #c9a84c;
+      --gold-light: #e8d08a;
+      --cream: #faf7f2;
+      --charcoal: #2a3a2a;
+      --text-dark: #2a3a2a;
+      --text-mid: #5a6a5a;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      padding-top: 80px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(93, 142, 87, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 4px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(93, 142, 87, 0.2);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--garden-deep);
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      font-family: 'Jost', sans-serif;
+      color: var(--garden-mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--garden-deep);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--garden-deep);
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 2px;
+      letter-spacing: 0.1em !important;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--garden-mid) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--garden-deep), var(--garden-mid));
+      color: white;
+      padding: 80px 48px 60px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      margin-bottom: 16px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    .page-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 48px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--garden-deep);
+      margin-bottom: 24px;
+      margin-top: 40px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+    }
+
+    footer {
+      background: var(--garden-deep);
+      color: var(--white);
+      padding: 48px;
+      text-align: center;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      margin-top: 80px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .page-header {
+        padding: 60px 24px 40px;
+      }
+
+      .page-header h1 {
+        font-size: 36px;
+      }
+
+      .page-content {
+        padding: 60px 24px;
+      }
+
+      body {
+        padding-top: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <img src="../logo.png" alt="FarmHillGarden" class="logo-mark">
+    <div class="logo-text">
+      FarmHillGarden
+      <span>Irises and More</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About Us</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="about-iris.html">About Iris</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="../index.html#shop" class="nav-cta">Shop</a></li>
+  </ul>
+</nav>
+
+<section class="page-header">
+  <h1>Events</h1>
+  <p>Join us for iris shows, garden tours, and community gatherings</p>
+</section>
+
+<section class="page-content">
+  <h2>Upcoming Events</h2>
+  <p>
+    Spring Iris Show - May 15-17, 2026<br>
+    Celebrating our finest spring bloomers with exhibitions, judging, and sales.
+  </p>
+  <p>
+    Garden Tours - Saturdays, March-June<br>
+    Guided tours of our gardens featuring cultivation tips and variety recommendations.
+  </p>
+  <p>
+    Fall Iris Celebration - September 20-22, 2026<br>
+    Our annual autumn showcase and community gathering.
+  </p>
+
+  <h2>Past Events</h2>
+  <p>
+    Over the years, we've hosted dozens of successful iris events, garden tours, and community gatherings. Our events bring together iris enthusiasts from across the region to celebrate these beautiful flowers.
+  </p>
+</section>
+
+<footer>
+  © 2026 FarmHillGarden · Irises and More
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources | FarmHillGarden</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --garden-deep: #2d4a2b;
+      --garden-mid: #3d6b39;
+      --garden-light: #5a8e57;
+      --garden-pale: #d4e8d2;
+      --garden-blush: #f5faf4;
+      --gold: #c9a84c;
+      --gold-light: #e8d08a;
+      --cream: #faf7f2;
+      --charcoal: #2a3a2a;
+      --text-dark: #2a3a2a;
+      --text-mid: #5a6a5a;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      padding-top: 80px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(93, 142, 87, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 4px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(93, 142, 87, 0.2);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--garden-deep);
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      font-family: 'Jost', sans-serif;
+      color: var(--garden-mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--garden-deep);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--garden-deep);
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 2px;
+      letter-spacing: 0.1em !important;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--garden-mid) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: linear-gradient(135deg, var(--garden-deep), var(--garden-mid));
+      color: white;
+      padding: 80px 48px 60px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      margin-bottom: 16px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    /* ── CONTENT ── */
+    .page-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 48px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--garden-mid);
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--garden-deep);
+      margin-bottom: 24px;
+      margin-top: 40px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+    }
+
+    strong {
+      color: var(--garden-deep);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--garden-mid);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    a:hover {
+      color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--garden-deep);
+      color: var(--white);
+      padding: 48px;
+      text-align: center;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      margin-top: 80px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .page-header {
+        padding: 60px 24px 40px;
+      }
+
+      .page-header h1 {
+        font-size: 36px;
+      }
+
+      .page-content {
+        padding: 60px 24px;
+      }
+
+      body {
+        padding-top: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <img src="../logo.png" alt="FarmHillGarden" class="logo-mark">
+    <div class="logo-text">
+      FarmHillGarden
+      <span>Irises and More</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About Us</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="about-iris.html">About Iris</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="../index.html#shop" class="nav-cta">Shop</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <h1>Resources</h1>
+  <p>Essential guides, care tips, and community links for iris enthusiasts</p>
+</section>
+
+<!-- CONTENT -->
+<section class="page-content">
+  <h2>Iris Care Guides</h2>
+  <p>
+    Proper care is essential to growing healthy, vibrant irises. Our comprehensive care guides cover all aspects of iris cultivation, from soil preparation and planting techniques to seasonal maintenance and pest management. Whether you're growing bearded irises, Siberian varieties, or water-loving Japanese types, you'll find detailed instructions tailored to each variety's specific needs.
+  </p>
+  <p>
+    Topics include rhizome division, watering schedules, fertilization recommendations, and troubleshooting common problems. We provide both quick-reference guides for experienced gardeners and in-depth tutorials for beginners.
+  </p>
+
+  <h2>Community and Organizations</h2>
+  <p>
+    Join thousands of iris enthusiasts through the <strong>American Iris Society (AIS)</strong>, the largest iris organization in the world. The AIS maintains extensive databases of iris cultivars, connects gardeners locally through regional chapters, and publishes the award-winning <em>Bulletin of the American Iris Society</em>.
+  </p>
+  <p>
+    <strong>AIS Wiki</strong> is an invaluable online resource featuring articles on iris varieties, growing techniques, and regional iris gardens. Connect with local iris clubs to attend garden tours, swap plants, and learn from experienced growers in your area. Many communities host iris shows in spring where growers display their finest blooms.
+  </p>
+
+  <h2>Recommended Resources</h2>
+  <p>
+    Explore iris photography databases to research cultivars before purchasing. Access downloadable iris checklists to track your collection. Join online forums and social media communities dedicated to iris growing to share photos, ask questions, and connect with gardeners worldwide. Many nurseries provide free care sheets with purchases, and regional gardening centers often carry iris-specific products and amendments.
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 FarmHillGarden · Irises and More
+</footer>
+
+</body>
+</html>
