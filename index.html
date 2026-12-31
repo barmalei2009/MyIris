@@ -634,10 +634,11 @@
 <!-- SHOP INVENTORY -->
 <section id="shop" class="inventory">
   <h2 class="section-title" style="text-align: center; margin-bottom: 60px;">🌸 Shop Our <em>Irises</em></h2>
-  <div class="inventory-grid" id="inventory-container">
-    <div style="text-align: center; padding: 60px 20px; grid-column: 1 / -1; color: var(--text-mid); font-family: 'Jost', sans-serif;">
-      Loading iris inventory...
-    </div>
+  <div style="text-align: center; padding: 60px 20px;">
+    <p style="font-size: 18px; margin-bottom: 24px; color: var(--text-mid);">
+      Browse our complete iris collection on our dedicated shop page
+    </p>
+    <a href="pages/shop.html" class="btn-primary" style="font-size: 14px;">View Full Shop →</a>
   </div>
 </section>
 
@@ -645,60 +646,6 @@
 <footer>
   © 2026 FarmHillGarden · Irises and More
 </footer>
-
-<script>
-  async function loadInventory() {
-    try {
-      const response = await fetch('products.json');
-      const products = await response.json();
-      renderInventory(products);
-    } catch (error) {
-      document.getElementById('inventory-container').innerHTML =
-        '<div style="text-align: center; padding: 60px 20px; grid-column: 1 / -1; color: #c00;">Error loading inventory</div>';
-    }
-  }
-
-  function renderInventory(products) {
-    const container = document.getElementById('inventory-container');
-    container.innerHTML = products.map(iris => `
-      <div class="iris-card">
-        <div class="iris-card-header">
-          <h3>${iris.name}</h3>
-          <p>${iris.type} • ${iris.height}</p>
-        </div>
-        <div class="iris-card-body">
-          <div class="iris-info">
-            <div>
-              <div class="info-label">Color</div>
-              <div class="info-value">${iris.color}</div>
-            </div>
-            <div>
-              <div class="info-label">Hybridizer</div>
-              <div class="info-value">${iris.hybridizer}</div>
-            </div>
-            <div>
-              <div class="info-label">Introduced</div>
-              <div class="info-value">${iris.year}</div>
-            </div>
-            <div>
-              <div class="info-label">Fragrance</div>
-              <div class="info-value">${iris.fragrance}</div>
-            </div>
-          </div>
-          <p class="iris-desc">${iris.description.split('\n')[0]}</p>
-          <div class="iris-price">
-            <span class="price">$${iris.price.toFixed(2)}</span>
-            <span class="stock ${iris.stock > 5 ? 'in-stock' : iris.stock > 0 ? 'low-stock' : 'out-of-stock'}">
-              ${iris.stock > 0 ? iris.stock + ' In Stock' : 'Out of Stock'}
-            </span>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  loadInventory();
-</script>
 
 </body>
 </html>

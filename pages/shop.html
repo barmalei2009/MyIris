@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Irises | FarmHillGarden</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --garden-deep: #2d4a2b;
+      --garden-mid: #3d6b39;
+      --garden-light: #5a8e57;
+      --garden-pale: #d4e8d2;
+      --garden-blush: #f5faf4;
+      --gold: #c9a84c;
+      --gold-light: #e8d08a;
+      --cream: #faf7f2;
+      --charcoal: #2a3a2a;
+      --text-dark: #2a3a2a;
+      --text-mid: #5a6a5a;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      padding-top: 80px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(93, 142, 87, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 4px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(93, 142, 87, 0.2);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--garden-deep);
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      font-family: 'Jost', sans-serif;
+      color: var(--garden-mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--garden-deep);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--garden-deep);
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 2px;
+      letter-spacing: 0.1em !important;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--garden-mid) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: linear-gradient(135deg, var(--garden-deep), var(--garden-mid));
+      color: white;
+      padding: 80px 48px 60px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      margin-bottom: 16px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    /* ── SHOP CONTENT ── */
+    .shop-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px 48px;
+    }
+
+    .shop-controls {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      padding: 12px 20px;
+      border: 2px solid var(--garden-pale);
+      border-radius: 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--charcoal);
+    }
+
+    .search-box::placeholder {
+      color: var(--text-mid);
+    }
+
+    .filter-select {
+      padding: 10px 16px;
+      border: 2px solid var(--garden-pale);
+      border-radius: 4px;
+      background: white;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      color: var(--charcoal);
+      cursor: pointer;
+    }
+
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .iris-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(93, 142, 87, 0.1);
+      transition: all 0.3s;
+    }
+
+    .iris-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(93, 142, 87, 0.2);
+    }
+
+    .iris-card-header {
+      background: linear-gradient(135deg, var(--garden-deep), var(--garden-mid));
+      color: white;
+      padding: 24px;
+    }
+
+    .iris-card-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+
+    .iris-card-header p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.9;
+      font-family: 'Jost', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .iris-card-body {
+      padding: 24px;
+    }
+
+    .iris-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--garden-pale);
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: var(--garden-deep);
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .info-value {
+      color: var(--text-mid);
+    }
+
+    .iris-desc {
+      font-size: 14px;
+      color: var(--text-mid);
+      margin: 0 0 20px 0;
+      line-height: 1.6;
+      min-height: 42px;
+    }
+
+    .iris-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 2px solid var(--garden-pale);
+    }
+
+    .price {
+      font-family: 'Playfair Display', serif;
+      font-weight: bold;
+      color: var(--garden-deep);
+      font-size: 24px;
+    }
+
+    .stock {
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Jost', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stock.in-stock {
+      background: rgba(90, 142, 87, 0.15);
+      color: var(--garden-deep);
+    }
+
+    .stock.low-stock {
+      background: rgba(201, 168, 76, 0.2);
+      color: #856404;
+    }
+
+    .stock.out-of-stock {
+      background: rgba(200, 100, 100, 0.15);
+      color: #721c24;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-mid);
+      grid-column: 1 / -1;
+      font-family: 'Jost', sans-serif;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--garden-deep);
+      color: var(--white);
+      padding: 48px;
+      text-align: center;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      margin-top: 80px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .page-header {
+        padding: 60px 24px 40px;
+      }
+
+      .page-header h1 {
+        font-size: 36px;
+      }
+
+      .shop-container {
+        padding: 40px 24px;
+      }
+
+      .shop-controls {
+        gap: 12px;
+      }
+
+      .inventory-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      body {
+        padding-top: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <img src="../logo.png" alt="FarmHillGarden" class="logo-mark">
+    <div class="logo-text">
+      FarmHillGarden
+      <span>Irises and More</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="about-us.html">About Us</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="about-iris.html">About Iris</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="shop.html" class="nav-cta">Shop</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <h1>🌸 Shop Our Irises</h1>
+  <p>Browse our collection of beautiful iris varieties available for purchase</p>
+</section>
+
+<!-- SHOP CONTENT -->
+<section class="shop-container">
+  <div class="shop-controls">
+    <input type="text" id="search" class="search-box" placeholder="Search irises by name, type, or hybridizer...">
+    <select id="filterType" class="filter-select">
+      <option value="">All Types</option>
+      <option value="Tall Bearded">Tall Bearded</option>
+      <option value="Intermediate Bearded">Intermediate Bearded</option>
+      <option value="Standard Dwarf Bearded">Standard Dwarf Bearded</option>
+    </select>
+    <select id="filterColor" class="filter-select">
+      <option value="">All Colors</option>
+      <option value="White">White</option>
+      <option value="Pink">Pink</option>
+      <option value="Purple">Purple</option>
+      <option value="Blue">Blue</option>
+      <option value="Red">Red</option>
+      <option value="Yellow">Yellow</option>
+    </select>
+  </div>
+
+  <div class="inventory-grid" id="inventory-container">
+    <div class="no-results">Loading iris inventory...</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 FarmHillGarden · Irises and More
+</footer>
+
+<script>
+  let allProducts = [];
+
+  async function loadInventory() {
+    try {
+      const response = await fetch('../products.json');
+      allProducts = await response.json();
+      filterAndRender();
+    } catch (error) {
+      document.getElementById('inventory-container').innerHTML =
+        '<div class="no-results">Error loading inventory</div>';
+    }
+  }
+
+  function filterAndRender() {
+    const searchTerm = document.getElementById('search').value.toLowerCase();
+    const typeFilter = document.getElementById('filterType').value;
+    const colorFilter = document.getElementById('filterColor').value;
+
+    const filtered = allProducts.filter(iris => {
+      const matchSearch = !searchTerm ||
+        iris.name.toLowerCase().includes(searchTerm) ||
+        iris.type.toLowerCase().includes(searchTerm) ||
+        iris.hybridizer.toLowerCase().includes(searchTerm) ||
+        iris.color.toLowerCase().includes(searchTerm);
+
+      const matchType = !typeFilter || iris.type === typeFilter;
+      const matchColor = !colorFilter || iris.color === colorFilter;
+
+      return matchSearch && matchType && matchColor;
+    });
+
+    renderInventory(filtered);
+  }
+
+  function renderInventory(products) {
+    const container = document.getElementById('inventory-container');
+
+    if (products.length === 0) {
+      container.innerHTML = '<div class="no-results">No irises match your search. Try different filters!</div>';
+      return;
+    }
+
+    container.innerHTML = products.map(iris => `
+      <div class="iris-card">
+        <div class="iris-card-header">
+          <h3>${iris.name}</h3>
+          <p>${iris.type} • ${iris.height}</p>
+        </div>
+        <div class="iris-card-body">
+          <div class="iris-info">
+            <div>
+              <div class="info-label">Color</div>
+              <div class="info-value">${iris.color}</div>
+            </div>
+            <div>
+              <div class="info-label">Hybridizer</div>
+              <div class="info-value">${iris.hybridizer}</div>
+            </div>
+            <div>
+              <div class="info-label">Introduced</div>
+              <div class="info-value">${iris.year}</div>
+            </div>
+            <div>
+              <div class="info-label">Fragrance</div>
+              <div class="info-value">${iris.fragrance}</div>
+            </div>
+          </div>
+          <p class="iris-desc">${iris.description.split('\n')[0]}</p>
+          <div class="iris-price">
+            <span class="price">$${iris.price.toFixed(2)}</span>
+            <span class="stock ${iris.stock > 5 ? 'in-stock' : iris.stock > 0 ? 'low-stock' : 'out-of-stock'}">
+              ${iris.stock > 0 ? iris.stock + ' In Stock' : 'Out of Stock'}
+            </span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('search').addEventListener('input', filterAndRender);
+  document.getElementById('filterType').addEventListener('change', filterAndRender);
+  document.getElementById('filterColor').addEventListener('change', filterAndRender);
+
+  loadInventory();
+</script>
+
+</body>
+</html>
